@@ -47,6 +47,15 @@ resource "google_compute_ssl_certificate" "certificate-3" {
   certificate = file("${path.module}/ssl-cert-2026-01.pem")
 }
 
+resource "google_compute_ssl_certificate" "certificate-4" {
+  name = "${var.network_name}-cert-4"
+  # create symlinks in project dir to actual key & cert
+  private_key = file("${path.module}/ssl-cert-2026-12.key")
+  certificate = file("${path.module}/ssl-cert-2026-12.pem")
+}
+
+
+
 resource "google_compute_router" "default" {
   name = "lb-https-redirect-router"
   #network = google_compute_network.default.self_link
