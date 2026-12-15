@@ -33,19 +33,13 @@ provider "google-beta" {
 # remove old cert from here, apply
 
 # (previous approach) comment out to update cert (also modify load balancer to not use ssl, temporarily)
-resource "google_compute_ssl_certificate" "certificate-2" {
-  name = "${var.network_name}-cert-2"
-  # create symlinks in project dir to actual key & cert
-  private_key = file("${path.module}/ssl-cert-2025-08.key")
-  certificate = file("${path.module}/ssl-cert-2025-08.pem")
-}
 
-resource "google_compute_ssl_certificate" "certificate-3" {
-  name = "${var.network_name}-cert-3"
-  # create symlinks in project dir to actual key & cert
-  private_key = file("${path.module}/ssl-cert-2026-01.key")
-  certificate = file("${path.module}/ssl-cert-2026-01.pem")
-}
+#resource "google_compute_ssl_certificate" "certificate-3" {
+#  name = "${var.network_name}-cert-3"
+#  # create symlinks in project dir to actual key & cert
+#  private_key = file("${path.module}/ssl-cert-2026-01.key")
+#  certificate = file("${path.module}/ssl-cert-2026-01.pem")
+#}
 
 resource "google_compute_ssl_certificate" "certificate-4" {
   name = "${var.network_name}-cert-4"
@@ -475,9 +469,9 @@ module "gce-lb-http" {
 
   ssl = true
   # Add new certificate before removing old certificate (do terraform apply after adding new cert)
-  #ssl_certificates     = [google_compute_ssl_certificate.certificate-2.self_link, google_compute_ssl_certificate.certificate-3.self_link]
+  #ssl_certificates     = [google_compute_ssl_certificate.certificate-3.self_link, google_compute_ssl_certificate.certificate-4.self_link]
   # this is the new certificate
-  ssl_certificates = [google_compute_ssl_certificate.certificate-3.self_link]
+  ssl_certificates = [google_compute_ssl_certificate.certificate-4.self_link]
 
   use_ssl_certificates = true
   https_redirect       = true
