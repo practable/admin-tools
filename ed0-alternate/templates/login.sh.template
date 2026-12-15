@@ -1,2 +1,9 @@
-#/bin/bash
-gcloud compute ssh --zone "${ZONE}" "${INSTANCE}" --project "${PROJECT}"
+#!/bin/bash
+gcloud compute ssh \
+  --zone "${ZONE}" \
+  "${INSTANCE}" \
+  --project "${PROJECT}" \
+  -- \
+  -o ProxyCommand=none \
+  -o ProxyJump=none \
+  -o ConnectTimeout=15
